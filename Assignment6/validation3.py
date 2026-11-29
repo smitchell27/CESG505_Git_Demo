@@ -74,7 +74,7 @@ class TestPlateElement(unittest.TestCase):
                 self.tests.append(test)
 
             f.close()
-
+            print("Number of examples loaded:", len(self.tests))
 
     def test_F1(self):
 
@@ -110,8 +110,22 @@ class TestPlateElement(unittest.TestCase):
                     )
 
     def test_F3(self):
-        # your job to implement this test
-        raise NotImplementedError
+        for i, test in enumerate(self.tests):
+
+            with self.subTest(example=i):
+
+                element = self.create_element(test)
+
+                calculated_F3 = element.getF3()
+
+                expected_F3 = test['F3']
+
+                np.testing.assert_allclose(
+                    calculated_F3,
+                    expected_F3,
+                    rtol=1e-5,
+                    atol=1e-8
+                )
 
 if __name__ == '__main__':
     unittest.main()
