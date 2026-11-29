@@ -94,8 +94,20 @@ class TestPlateElement(unittest.TestCase):
                 )
 
     def test_F2(self):
-        # your job to implement this test
-        raise NotImplementedError
+            for i, test in enumerate(self.tests):
+                with self.subTest(example=i):
+                    element = self.create_element(test)
+
+                    calculated_F2 = element.getF2()
+
+                    expected_F2 = test['F2']
+
+                    np.testing.assert_allclose(
+                        calculated_F2,
+                        expected_F2,
+                        rtol=1e-5,
+                        atol=1e-8
+                    )
 
     def test_F3(self):
         # your job to implement this test
